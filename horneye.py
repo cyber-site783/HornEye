@@ -15,7 +15,7 @@ scanning of other people's systems may be illegal -- in Pakistan, see the
 Prevention of Electronic Crimes Act 2016 (PECA).
 
 Usage:
-    python3 horneye.py                 # interactive GRIM-style menu
+    python3 horneye.py                 # interactive terminal menu
     python3 horneye.py example.com     # scan one site, non-interactive
     python3 horneye.py example.com --json --output report.json
 
@@ -43,7 +43,7 @@ GITHUB = "https://github.com/cyber-site783/horneye"
 USER_AGENT = "HornEye/1.0 (Advanced Reconnaissance; https://github.com/cyber-site783/horneye)"
 
 # ---------------------------------------------------------------------------
-# Colours (GRIM-style terminal look). Disabled when output is not a terminal,
+# Colours (terminal look). Disabled when output is not a terminal,
 # when --no-color is passed, or when NO_COLOR is set -- so report files and
 # piped output stay plain text.
 # ---------------------------------------------------------------------------
@@ -84,37 +84,10 @@ class Paint:
 
 
 # ---------------------------------------------------------------------------
-# Banner -- a Markhor head: two tall spiral horns, narrow face, small eyes
-# and nose. No skull. Drawn to sit beside the HORN EYE title, GRIM-style.
+# ---------------------------------------------------------------------------
+# Banner -- the HORN EYE title in block letters, with a subtitle.
 # ---------------------------------------------------------------------------
 
-MARKHOR_ART = [
-    r"    /\                            /\    ",
-    r"   /  \                          /  \   ",
-    r"  |    |                        |    |  ",
-    r"  |    |                        |    |  ",
-    r"   \  /                          \  /   ",
-    r"    \/                            \/    ",
-    r"    /\                            /\    ",
-    r"   /  \                          /  \   ",
-    r"  |    |                        |    |  ",
-    r"  |    |                        |    |  ",
-    r"   \  /                          \  /   ",
-    r"    \/                            \/    ",
-    r"     \                          /       ",
-    r"      \                        /        ",
-    r"       \     (o)      (o)     /         ",
-    r"        \       \    /       /          ",
-    r"         \       \  /       /           ",
-    r"          \       \/       /            ",
-    r"           \      /\      /             ",
-    r"            \    /  \    /              ",
-    r"             \  /    \  /               ",
-    r"              \ \/  \/ /                ",
-    r"               \  \/  /                 ",
-    r"                \    /                  ",
-    r"                 \/                     ",
-]
 
 TITLE_HORN = [
     r"██╗  ██╗ ██████╗ ██████╗ ███╗   ██╗",
@@ -138,35 +111,20 @@ SUBTITLE = [
     "ADVANCED INFORMATION GATHERING AND RECONNAISSANCE TOOL",
     "------X-BY HORNEYE-X------",
     "",
-    "Markhor horns. Open-source intel. No exploitation.",
+    "Open-source intel. No exploitation.",
     "https://github.com/cyber-site783/horneye",
 ]
 
 
 def banner_lines(paint):
-    """Build the banner as plain text lines (art left, title right)."""
-    art_width = max(len(line) for line in MARKHOR_ART)
-    title = TITLE_HORN + [""] + TITLE_EYE + [""] + SUBTITLE
-    lines = []
-    for i in range(max(len(MARKHOR_ART), len(title))):
-        left = MARKHOR_ART[i] if i < len(MARKHOR_ART) else ""
-        right = title[i] if i < len(title) else ""
-        lines.append(left.ljust(art_width) + "   " + right)
-    return lines
+    """Build the banner as plain text lines (title and subtitle)."""
+    return TITLE_HORN + [""] + TITLE_EYE + [""] + SUBTITLE
 
 
 def print_banner(paint):
-    """Print the Markhor banner with the HornEye title, GRIM-style."""
-    lines = banner_lines(paint)
-    for i, line in enumerate(lines):
-        if i < len(MARKHOR_ART):
-            # Art in orange, title in yellow -- like GRIM's orange skull
-            # and yellow title. Split at the art width.
-            art_width = max(len(a) for a in MARKHOR_ART)
-            left, right = line[:art_width], line[art_width:]
-            print(paint(left, "orange") + paint(right, "yellow"))
-        else:
-            print(paint(line, "yellow"))
+    """Print the HornEye title banner."""
+    for line in banner_lines(paint):
+        print(paint(line, "yellow"))
     print()
 
 
@@ -698,23 +656,23 @@ def scan(domain, timeout=8):
 
 
 # ---------------------------------------------------------------------------
-# Terminal output (GRIM-style)
+# Terminal output
 # ---------------------------------------------------------------------------
 
 def section(paint, title):
-    """Print a cyan GRIM-style section header."""
+    """Print a cyan section header."""
     print()
     print(paint(title, "cyan"))
     print(paint("-" * len(title) + "-->", "cyan"))
 
 
 def line(paint, label, value, marker="+"):
-    """Print one '[+] Label: value' line, GRIM-style."""
+    """Print one '[+] Label: value' line."""
     print("%s %s: %s" % (paint("[%s]" % marker, "green"), label, value))
 
 
 def print_report(results, paint):
-    """Print the full scan in the GRIM terminal layout."""
+    """Print the full scan in the terminal layout."""
     basic = results["basic_info"]
     print(paint("[+] Scanning Begins ...", "green"))
     print("%s Scanning Site: %s" % (
@@ -975,7 +933,7 @@ def save_report(results, path, as_json):
 
 
 # ---------------------------------------------------------------------------
-# Interactive menu (GRIM-style)
+# Interactive menu
 # ---------------------------------------------------------------------------
 
 def interactive(paint, timeout, output, as_json):

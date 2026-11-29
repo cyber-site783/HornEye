@@ -6,14 +6,9 @@ visible about it — basic information, HTTP headers, Geo IP location, DNS
 records, SSL/TLS certificate details, common open ports, WHOIS data, and
 subdomains — then prints a clean report and saves it to a file.
 
-It is inspired by the terminal style of
-[GRIM](https://github.com/nandydark) (Information Gathering and Vulnerability
-Fetching Tool), but it goes much further: GRIM covers basic info, headers and
-Geo IP; HornEye adds DNS, SSL, ports, WHOIS, subdomains, security-header
-checks, JSON output and a saved report. The banner is a **Markhor** — two
-spiral horns — instead of a skull.
-
-```
+HornEye covers basic info, headers and Geo IP, plus DNS, SSL, ports,
+WHOIS, subdomains, security-header checks, JSON output and a saved
+report.
     /\                            /\
    /  \                          /  \
   |    |                        |    |
@@ -81,7 +76,7 @@ bash demo.sh
 python3 horneye.py example.com
 ```
 
-## Interactive menu (GRIM-style)
+## Interactive menu
 
 Run the tool with no arguments and you get the menu:
 
@@ -305,11 +300,6 @@ brute force, or overload anything.
 
 ## Credits
 
-- Interface style inspired by
-  [GRIM](https://github.com/nandydark) by nandydark — Information Gathering
-  and Vulnerability Fetching Tool.
-- Banner: a Markhor (Pakistan's national animal), drawn from the Markhor
-  head logo, in place of GRIM's skull.
 - Built by Muhammad Zohaib as a learning project for bug bounty and
   defensive security.
 
